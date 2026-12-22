@@ -1,0 +1,12 @@
+{
+	// Placeholder name: rename for every new project (also see package.json "name").
+	"name": "greek-words-worker",
+	"main": "src/index.ts",
+	// Real date, not later than the day the template was written; bump deliberately.
+	"compatibility_date": "2026-12-20",
+	// No wrangler usage telemetry for this project.
+	"send_metrics": false,
+	// No routes, no bindings, no remote bindings. WEBHOOK_SECRET is a secret:
+	// local value in .dev.vars (gitignored), never in this file.
+	"workers_dev": true
+}

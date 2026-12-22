@@ -1,0 +1,6 @@
+# pnpm 11 stores project settings here (not in .npmrc).
+strictDepBuilds: true
+minimumReleaseAge: 1440
+allowBuilds:
+  esbuild: false
+  workerd: false

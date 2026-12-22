@@ -1,0 +1,23 @@
+{
+	"name": "greek-words-worker",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"devDependencies": {
+		"@cloudflare/vitest-plugin": "^1.13.0",
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2",
+		"wrangler": "^4.176.0"
+	},
+	"scripts": {
+		"types": "wrangler types",
+		"typecheck": "wrangler types && tsc --noEmit -p tsconfig.json && tsc --noEmit -p test/tsconfig.json",
+		"test": "vitest run",
+		"build": "wrangler deploy --dry-run --outdir dist",
+		"dev": "wrangler dev",
+		"smoke": "node scripts/smoke.mjs"
+	},
+	"engines": {
+		"node": ">=26"
+	}
+}
