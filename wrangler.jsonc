@@ -8,5 +8,13 @@
 	"send_metrics": false,
 	// No routes, no bindings, no remote bindings. WEBHOOK_SECRET is a secret:
 	// local value in .dev.vars (gitignored), never in this file.
-	"workers_dev": true
+	"workers_dev": true,
+	// Only the deployed version is public; no per-version URLs.
+	"preview_urls": false,
+	// Workers Logs: one record per request (URL, headers, status; no bodies).
+	// Cloudflare redacts headers such as Authorization, but client IPs are kept.
+	"observability": {
+		"enabled": true,
+		"redact_query_string": true
+	}
 }
