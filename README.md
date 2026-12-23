@@ -90,7 +90,7 @@ Request body:
 - The body limit is enforced by counting bytes while streaming. A `Content-Length` over the limit is rejected early, but a missing or understated one does not bypass the limit.
 - Error messages are fixed strings; user input and internal errors are never echoed.
 - The same event always gets the same reply, with no external effects.
-- The Worker code writes no logs. If you add logging, keep tokens, authorization headers and request bodies out of it.
+- The Worker code writes no logs itself, but Workers Logs (`observability` in `wrangler.jsonc`) stores one record per request: URL without the query string, headers (Cloudflare redacts `Authorization` and similar), client IP and status, no bodies. If you add logging, keep tokens, authorization headers and request bodies out of it.
 
 ## Use this template
 
